@@ -1,5 +1,7 @@
 import * as THREE from 'three';
 import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
+import { DRACOLoader } from 'three/addons/loaders/DRACOLoader.js';
+import { MeshoptDecoder } from 'three/addons/libs/meshopt_decoder.module.js';
 import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
 import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
 
@@ -486,9 +488,18 @@ export class VehicleScene {
 
   async load() {
     const loader = new GLTFLoader();
-    const gltf = await loader.loadAsync('./models/car-vf7.glb', event => {
-      if (event.total) this.onProgress?.((event.loaded / event.total) * 0.85);
-    });
+
+  const dracoLoader = new DRACOLoader();
+  dracoLoader.setDecoderPath('https://www.gstatic.com/draco/versioned/decoders/1.5.7/');
+  loader.setDRACOLoader(dracoLoader);
+  loader.setMeshoptDecoder(MeshoptDecoder);
+
+  const gltf = await loader.loadAsync('./models/car-vf7.glb', event => {
+    if (event.total) this.onProgress?.((event.loaded / event.total) * 0.85);
+  });
+    // const gltf = await loader.loadAsync('./models/car-vf7_1.glb', event => {
+    //   if (event.total) this.onProgress?.((event.loaded / event.total) * 0.85);
+    // });
     this.onProgress?.(0.88);
     gltf.scene.updateMatrixWorld(true);
 
@@ -524,6 +535,7 @@ export class VehicleScene {
       const geometry = source.geometry.clone();
       geometry.applyMatrix4(source.matrixWorld);
       geometry.applyMatrix4(normalize);
+      if (!geometry.attributes.normal) geometry.computeVertexNormals();
       this.partitionGeometry(geometry, index);
       source.geometry.dispose();
     });
