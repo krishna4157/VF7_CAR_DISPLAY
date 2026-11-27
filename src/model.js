@@ -494,7 +494,7 @@ export class VehicleScene {
   loader.setDRACOLoader(dracoLoader);
   loader.setMeshoptDecoder(MeshoptDecoder);
 
-  const gltf = await loader.loadAsync('./models/car-vf7.glb', event => {
+  const gltf = await loader.loadAsync('./models/car-vf7_1.glb', event => {
     if (event.total) this.onProgress?.((event.loaded / event.total) * 0.85);
   });
     // const gltf = await loader.loadAsync('./models/car-vf7_1.glb', event => {
