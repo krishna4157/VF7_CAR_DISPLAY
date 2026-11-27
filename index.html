@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#0b0d10" />
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Crect width='40' height='40' rx='8' fill='%2314171b'/%3E%3Cpath d='M7 9l13 24L33 9h-7l-6 13-6-13z' fill='%23e8eaed'/%3E%3C/svg%3E" />
+  <title>VF7 · Vehicle controls</title>
+  <style>
+    html, body, #app { width: 100%; height: 100%; overflow: hidden !important; }
+    #app { display: block !important; }
+    .workspace { display: block !important; width: 100%; height: 100%; }
+    #viewport { width: 100% !important; height: 100% !important; min-height: 0 !important; }
+  </style>
+  <script type="importmap">
+  {
+    "imports": {
+      "three": "./vendor/three/build/three.module.js",
+      "three/addons/": "./vendor/three/examples/jsm/"
+    }
+  }
+  </script>
+  <script type="module" crossorigin src="/VF7_CAR_DISPLAY/assets/index-DdAkcziq.js"></script>
+  <link rel="stylesheet" crossorigin href="/VF7_CAR_DISPLAY/assets/index-CtiEmnhj.css">
+</head>
+<body>
+  <svg class="icon-defs" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+    <defs>
+      <symbol id="i-lock" viewBox="0 0 24 24"><rect x="5" y="10" width="14" height="11" rx="3"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></symbol>
+      <symbol id="i-unlock" viewBox="0 0 24 24"><rect x="5" y="10" width="14" height="11" rx="3"/><path d="M8 10V7a4 4 0 0 1 7.5-2"/></symbol>
+      <symbol id="i-light" viewBox="0 0 24 24"><path d="M14 5c-4 0-7 3.1-7 7s3 7 7 7c3.9 0 5-3.1 5-7s-1.1-7-5-7Z"/><path d="m4 7-2-1m2 6H1m3 5-2 1"/></symbol>
+      <symbol id="i-frunk" viewBox="0 0 24 24"><path d="m5 10 2-5h10l2 5M4 14h16M7 14v4m10-4v4M8 6l4 5 4-5"/></symbol>
+      <symbol id="i-trunk" viewBox="0 0 24 24"><path d="M4 13h16M6 13l1-5h10l1 5M7 13v5m10-5v5M8 8l3-5h2l3 5"/></symbol>
+      <symbol id="i-door" viewBox="0 0 24 24"><path d="M5 20V5l11-2v17M5 20h14M12 11v2"/><path d="m16 7 4 2v9"/></symbol>
+      <symbol id="i-charge" viewBox="0 0 24 24"><path d="m13 2-8 12h6l-1 8 9-13h-7l1-7Z"/></symbol>
+      <symbol id="i-fan" viewBox="0 0 24 24"><path d="M12 12c-4-1-5-5-3-7 3-2 5 2 3 7Zm0 0c1-4 5-5 7-3 2 3-2 5-7 3Zm0 0c4 1 5 5 3 7-3 2-5-2-3-7Zm0 0c-1 4-5 5-7 3-2-3 2-5 7-3Z"/></symbol>
+      <symbol id="i-seat" viewBox="0 0 24 24"><path d="M7 4v9c0 2 1 3 3 3h7M5 11v5c0 2 2 4 4 4h9M8 4c0-3 4-3 4 0v5H8"/><path d="m7 21-1 2m11-3 1 2"/></symbol>
+      <symbol id="i-front" viewBox="0 0 24 24"><path d="M4 19 7 5h10l3 14M5 14h14M8 10l-2-3m10 3 2-3"/></symbol>
+      <symbol id="i-rear" viewBox="0 0 24 24"><path d="M5 5h14l2 14H3L5 5Zm1 9h12"/></symbol>
+      <symbol id="i-grid" viewBox="0 0 24 24"><rect x="3" y="3" width="6" height="6" rx="1"/><rect x="15" y="3" width="6" height="6" rx="1"/><rect x="3" y="15" width="6" height="6" rx="1"/><rect x="15" y="15" width="6" height="6" rx="1"/></symbol>
+      <symbol id="i-car" viewBox="0 0 24 24"><path d="m5 9 2-5h10l2 5M4 9h16v9H4V9Zm2 9v2m12-2v2M7 13h2m6 0h2"/></symbol>
+      <symbol id="i-camera" viewBox="0 0 24 24"><path d="M4 7h4l2-3h4l2 3h4v13H4V7Z"/><circle cx="12" cy="13" r="4"/></symbol>
+      <symbol id="i-reset" viewBox="0 0 24 24"><path d="M4 10a8 8 0 1 1 1 8M4 4v6h6"/></symbol>
+      <symbol id="i-orbit" viewBox="0 0 24 24"><ellipse cx="12" cy="12" rx="10" ry="4" transform="rotate(-30 12 12)"/><circle cx="12" cy="12" r="3"/><path d="m18 3 3 1-1 3"/></symbol>
+      <symbol id="i-signal" viewBox="0 0 24 24"><path d="M3 18h2v3H3zm5-5h2v8H8zm5-4h2v12h-2zm5-6h2v18h-2z"/></symbol>
+      <symbol id="i-bluetooth" viewBox="0 0 24 24"><path d="m7 7 10 10-5 4V3l5 4L7 17"/></symbol>
+      <symbol id="i-minus" viewBox="0 0 24 24"><path d="M5 12h14"/></symbol>
+      <symbol id="i-plus" viewBox="0 0 24 24"><path d="M5 12h14M12 5v14"/></symbol>
+      <symbol id="i-chevron" viewBox="0 0 24 24"><path d="m9 5 7 7-7 7"/></symbol>
+      <symbol id="i-close" viewBox="0 0 24 24"><path d="m6 6 12 12M18 6 6 18"/></symbol>
+      <symbol id="i-check" viewBox="0 0 24 24"><path d="m5 12 4 4L19 6"/></symbol>
+    </defs>
+  </svg>
+
+  <div id="app">
+    <!-- Top header removed for Flywheel fullscreen homescreen -->
+
+    <main class="workspace">
+      <section id="viewport" aria-label="Interactive 3D vehicle view">
+        <div id="scene"></div>
+        <div class="scene-vignette"></div>
+        <div class="vehicle-heading"><h1>VF 7 <span>Sky </span></h1><p>Dual motor all-wheel drive</p></div>
+        <div class="view-tools" role="group" aria-label="Camera views">
+          <button class="tool-button" data-camera="hero" aria-label="Three-quarter view" title="Three-quarter view"><svg class="icon"><use href="#i-car"/></svg></button>
+          <button class="tool-button" data-camera="side" aria-label="Side view" title="Side view"><span class="side-car-icon"></span></button>
+          <button class="tool-button" data-camera="top" aria-label="Top view" title="Top view"><svg class="icon"><use href="#i-grid"/></svg></button>
+          <span class="tool-separator"></span>
+          <button id="auto-rotate" class="tool-button" aria-label="Auto rotate vehicle" aria-pressed="false" title="Auto rotate"><svg class="icon"><use href="#i-orbit"/></svg></button>
+          <button class="tool-button" data-camera="reset" aria-label="Reset camera" title="Reset view"><svg class="icon"><use href="#i-reset"/></svg></button>
+        </div>
+
+        <div id="hotspots" class="hotspots" aria-label="Vehicle part shortcuts">
+          <button id="hotspot-frunk" class="hotspot hotspot-label" data-part="frunk"><span>Open Frunk</span><i></i><b></b></button>
+          <button id="hotspot-trunk" class="hotspot hotspot-label" data-part="trunk"><span>Open Trunk</span><i></i><b></b></button>
+          <button id="hotspot-lock" class="hotspot round-hotspot" data-part="lock" aria-label="Lock vehicle"><svg class="icon"><use href="#i-unlock"/></svg><i></i></button>
+          <button id="hotspot-charge" class="hotspot round-hotspot charge-hotspot" data-part="charge" aria-label="Open charge port"><svg class="icon"><use href="#i-charge"/></svg></button>
+        </div>
+
+        
+        <div id="loading" class="loading-screen">
+          <div class="loading-emblem">V</div><p>Preparing your VF 7</p><div class="loading-track"><span id="loading-progress"></span></div><small id="loading-detail">Loading vehicle geometry</small>
+        </div>
+      </section>
+
+      <!-- Right-hand control panel removed for Flywheel fullscreen homescreen -->
+    </main>
+
+    <!-- Bottom climate footer removed for Flywheel fullscreen homescreen -->
+  </div>
+  <div id="toast" class="toast" role="status" aria-live="polite"><svg class="icon"><use href="#i-check"/></svg><span></span></div>
+
+</body>
+</html>
