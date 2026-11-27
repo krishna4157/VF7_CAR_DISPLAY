@@ -197,7 +197,9 @@ export class VehicleScene {
     this.scene = new THREE.Scene();
     this.camera = new THREE.PerspectiveCamera(32, 1, 0.05, 100);
     this.renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true, powerPreference: 'high-performance' });
-    this.renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+    const isMobile = window.innerWidth < 900;
+    this.renderer.setPixelRatio(Math.min(window.devicePixelRatio, isMobile ? 1.5 : 2));
+    // this.renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
     this.renderer.setClearColor(0x060709, 1);
     this.renderer.outputColorSpace = THREE.SRGBColorSpace;
     this.renderer.toneMapping = THREE.ACESFilmicToneMapping;
@@ -253,7 +255,9 @@ export class VehicleScene {
     this.scene.add(keyTarget);
     keySpot.target = keyTarget;
     keySpot.castShadow = true;
-    keySpot.shadow.mapSize.set(2048, 2048);
+    const shadowSize = window.innerWidth < 900 ? 1024 : 2048;
+    keySpot.shadow.mapSize.set(shadowSize, shadowSize);
+    // keySpot.shadow.mapSize.set(2048, 2048);
     keySpot.shadow.bias = -0.00015;
     this.scene.add(keySpot);
 
